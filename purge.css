@@ -9,8 +9,13 @@ div:has(> [jscontroller="aD8OEe"] a[href*="p=data_genai_search"]),
 [role="listitem"]:has(> a[href*="udm=50&"]),
 [role="listitem"]:has(> a[href$="udm=50"]),
 a[href*="udm=50&"]:not([role="navigation"] a),
-a[href$="udm=50"]:not([role="navigation"] a) {
+a[href$="udm=50"]:not([role="navigation"] a),
+[jscontroller="r8E4Ze"] {
   display: none !important;
+}
+
+body:has([jscontroller="r8E4Ze"]) {
+  padding-inline-start: 0 !important;
 }
 
 [role="navigation"] a[href*="udm=50&"],
