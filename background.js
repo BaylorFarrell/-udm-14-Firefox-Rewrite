@@ -26,8 +26,10 @@ async function apply(id, on) {
   if (id === "ruleset") await browser.browserAction.setIcon({ path: iconPaths(on) });
 }
 
+// purge has no manifest default (its stylesheet is registered at runtime), so it defaults on here
+// until the user saves a choice.
 browser.runtime.onInstalled.addListener(async () => {
-  for (const [id, on] of Object.entries(await browser.storage.local.get())) await apply(id, on);
+  for (const [id, on] of Object.entries({ purge: true, ...(await browser.storage.local.get()) })) await apply(id, on);
 });
 
 browser.runtime.onStartup.addListener(async () => {
