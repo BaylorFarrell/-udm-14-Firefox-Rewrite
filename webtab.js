@@ -91,6 +91,18 @@ browser.runtime.sendMessage({ enabled: true }).then((ids) => {
     hideMinusAi();
     addEventListener("pageshow", () => setTimeout(hideMinusAi));
   }
+  if (!ids.includes("purge")) {
+    const btn = document.querySelector('[data-lhsb="new"]');
+    if (btn && new URLSearchParams(location.search).get("udm") === "14") {
+      btn.addEventListener("click", (e) => {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        const u = new URL(location.href);
+        u.searchParams.set("udm", "50");
+        location.href = u.href;
+      }, true);
+    }
+  }
   if (!ids.includes("ruleset") || addWebTab()) return;
   const observer = new MutationObserver(() => addWebTab() && observer.disconnect());
   observer.observe(document.documentElement, { childList: true, subtree: true });
