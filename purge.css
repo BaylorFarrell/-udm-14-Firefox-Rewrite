@@ -15,6 +15,7 @@ div:has(> [jscontroller="aD8OEe"] a[href*="p=data_genai_search"]),
 [role="listitem"]:has(> a[href$="udm=50"]),
 a[href*="udm=50&"]:not([role="navigation"] a),
 a[href$="udm=50"]:not([role="navigation"] a),
+promo-middle-slot,
 [jscontroller="r8E4Ze"] {
   display: none !important;
 }
