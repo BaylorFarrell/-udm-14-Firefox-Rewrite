@@ -41,7 +41,9 @@ async function editTab(edit) {
   const tab = await activeTab();
   if (!tab) return;
   const url = new URL(tab.url);
-  if (url.pathname !== "/search" || !edit(url.searchParams)) return false;
+  const home = url.pathname === "/" && url.hostname.startsWith("www.google.");
+  if (url.pathname !== "/search" && !home) return false;
+  if (!edit(url.searchParams, home)) return false;
   browser.tabs.update(tab.id, { url: url.href });
   return true;
 }
@@ -51,10 +53,10 @@ async function reload() {
   if (tab) browser.tabs.reload(tab.id);
 }
 
-const web = (on) => (p) => {
+const web = (on) => (p, home) => {
   if (on && p.get("udm") === "26") p.set("udm", "48");
   else if (!on && p.get("udm") === "48") p.set("udm", "26");
-  else if (!p.has("q")) return false;
+  else if (!home && !p.has("q")) return false;
   else if (on && !p.has("udm") && !p.has("tbm")) p.set("udm", "14");
   else if (!on && WEB.includes(p.get("udm"))) p.delete("udm");
   else return false;
