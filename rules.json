@@ -45,7 +45,7 @@
     "priority": 2,
     "action": { "type": "allow" },
     "condition": {
-      "regexFilter": "^https://www\\.google\\.(com?\\.)?[a-z]{2,3}/(search)?\\?(.*&)?(udm|tbm)=",
+      "regexFilter": "^https://www\\.google\\.(com?\\.)?[a-z]{2,3}/search\\?(.*&)?(udm|tbm)=",
       "resourceTypes": ["main_frame"]
     }
   },
@@ -62,22 +62,6 @@
     },
     "condition": {
       "regexFilter": "^https://www\\.google\\.(com?\\.)?[a-z]{2,3}/search\\?(.*&)?q=",
-      "resourceTypes": ["main_frame"]
-    }
-  },
-  {
-    "id": 6,
-    "priority": 1,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "transform": {
-          "queryTransform": { "addOrReplaceParams": [{ "key": "udm", "value": "14" }] }
-        }
-      }
-    },
-    "condition": {
-      "regexFilter": "^https://www\\.google\\.(com?\\.)?[a-z]{2,3}/(\\?.*)?$",
       "resourceTypes": ["main_frame"]
     }
   }

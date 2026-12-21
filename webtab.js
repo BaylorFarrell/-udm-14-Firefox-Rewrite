@@ -91,17 +91,6 @@ browser.runtime.sendMessage({ enabled: true }).then((ids) => {
     hideMinusAi();
     addEventListener("pageshow", () => setTimeout(hideMinusAi));
   }
-  if (ids.includes("ruleset")) {
-    document.addEventListener("click", (e) => {
-      if (e.target.closest('[data-lhsb="new"], [jscontroller="r8E4Ze"] [jsname="gGP3ve"], [jscontroller="r8E4Ze"] [jsaction*="|tKgsle"]')) {
-        e.stopImmediatePropagation();
-        e.preventDefault();
-        const u = new URL(location.href);
-        u.searchParams.set("udm", "50");
-        location.href = u.href;
-      }
-    }, true);
-  }
   if (!ids.includes("ruleset") || addWebTab()) return;
   const observer = new MutationObserver(() => addWebTab() && observer.disconnect());
   observer.observe(document.documentElement, { childList: true, subtree: true });
