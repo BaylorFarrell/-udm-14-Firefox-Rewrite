@@ -1,0 +1,6 @@
+#tads,
+#tadsb,
+[data-dsktp-pla-or-su],
+[data-pla] {
+  display: none !important;
+}
