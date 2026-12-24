@@ -31,9 +31,11 @@ async function apply(id, on) {
 }
 
 // Stylesheets are registered at runtime, so they have no manifest default: the switch (for ads.css)
-// and purge default on here until the user saves a choice.
+// and purge default on here until the user saves a choice. Only these keys: 1.x left an `enabled` key
+// behind, and applying it throws before the rest is restored.
 browser.runtime.onInstalled.addListener(async () => {
-  for (const [id, on] of Object.entries({ ruleset: true, purge: true, ...(await browser.storage.local.get()) })) await apply(id, on);
+  const saved = await browser.storage.local.get(["ruleset", "minus-ai", "purge", "all-tab"]);
+  for (const [id, on] of Object.entries({ ruleset: true, purge: true, ...saved })) await apply(id, on);
 });
 
 browser.runtime.onStartup.addListener(async () => {

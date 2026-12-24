@@ -45,7 +45,7 @@
     "priority": 2,
     "action": { "type": "allow" },
     "condition": {
-      "regexFilter": "^https://www\\.google\\.(com?\\.)?[a-z]{2,3}/search\\?(.*&)?(udm|tbm)=",
+      "regexFilter": "^https://www\\.google\\.(com?\\.)?[a-z]{2,3}/search\\?(.*&)?(udm|tbm)=[^&]",
       "resourceTypes": ["main_frame"]
     }
   },

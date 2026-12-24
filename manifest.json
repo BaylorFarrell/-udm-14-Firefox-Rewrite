@@ -1,7 +1,7 @@
 {
   "name": "&udm=14: Remove Google AI Overviews & AI Mode",
   "description": "Removes AI Overviews and AI Mode from Google Search. Opens results in the clean Web tab (udm=14), with a switch for each feature.",
-  "version": "5.4",
+  "version": "5.5",
   "manifest_version": 2,
   "browser_action": {
     "default_popup": "popup/popup.html",

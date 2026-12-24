@@ -55,7 +55,7 @@ const web = (on) => (p) => {
   if (on && p.get("udm") === "26") p.set("udm", "48");
   else if (!on && p.get("udm") === "48") p.set("udm", "26");
   else if (!p.has("q")) return false;
-  else if (on && !p.has("udm") && !p.has("tbm")) p.set("udm", "14");
+  else if (on && !p.get("udm") && !p.get("tbm")) p.set("udm", "14");
   else if (!on && WEB.includes(p.get("udm"))) p.delete("udm");
   else return false;
   return true;
